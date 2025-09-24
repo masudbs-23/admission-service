@@ -1,0 +1,929 @@
+{
+  "info": {
+    "name": "Admission AC - Study Abroad Platform API",
+    "description": "Complete API collection for the Study Abroad Platform with all endpoints, authentication, and proper request bodies",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{authToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000",
+      "type": "string"
+    },
+    {
+      "key": "authToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "adminToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "userId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "adminId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "institutionId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "User Registration",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"student@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "register"]
+            },
+            "description": "Register a new user account. OTP will be sent to email for verification."
+          },
+          "response": []
+        },
+        {
+          "name": "User Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"student@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "login"]
+            },
+            "description": "Login with user credentials. Returns JWT token."
+          },
+          "response": []
+        },
+        {
+          "name": "Verify User OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"student@example.com\",\n  \"otp\": \"1234\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/verify-otp",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "verify-otp"]
+            },
+            "description": "Verify user email with OTP code. Returns JWT token upon successful verification."
+          },
+          "response": []
+        },
+        {
+          "name": "Resend User OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"student@example.com\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/resend-otp",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "resend-otp"]
+            },
+            "description": "Resend OTP to user email for verification."
+          },
+          "response": []
+        },
+        {
+          "name": "Admin Registration",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"admin123\",\n  \"role\": \"superadmin\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/admin/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "admin", "register"]
+            },
+            "description": "Register a new admin account. Role can be: superadmin, counselor, support, finance, recruiter"
+          },
+          "response": []
+        },
+        {
+          "name": "Admin Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"admin123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/admin/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "admin", "login"]
+            },
+            "description": "Login with admin credentials. Returns JWT token."
+          },
+          "response": []
+        },
+        {
+          "name": "Verify Admin OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@example.com\",\n  \"otp\": \"1234\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/admin/verify-otp",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "admin", "verify-otp"]
+            },
+            "description": "Verify admin email with OTP code. Returns JWT token upon successful verification."
+          },
+          "response": []
+        },
+        {
+          "name": "Resend Admin OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@example.com\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/admin/resend-otp",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "admin", "resend-otp"]
+            },
+            "description": "Resend OTP to admin email for verification."
+          },
+          "response": []
+        }
+      ],
+      "description": "Authentication endpoints for users and admins"
+    },
+    {
+      "name": "User Management",
+      "item": [
+        {
+          "name": "Get My Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users", "me"]
+            },
+            "description": "Get current user's profile information with profile completion status."
+          },
+          "response": []
+        },
+        {
+          "name": "Update My Profile (General)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Doe\",\n  \"phone\": \"+1234567890\",\n  \"dob\": \"1995-01-01\",\n  \"nationality\": \"Bangladeshi\",\n  \"address\": {\n    \"country\": \"Bangladesh\",\n    \"city\": \"Dhaka\",\n    \"street\": \"123 Main Street\",\n    \"zip\": \"1000\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/users/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users", "me"]
+            },
+            "description": "Update general profile information (name, phone, DOB, nationality, address)."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Profile Completion Status",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/me/profile-completion",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users", "me", "profile-completion"]
+            },
+            "description": "Get profile completion percentage and missing fields."
+          },
+          "response": []
+        },
+        {
+          "name": "Update Basic Info (with Profile Image)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "John Doe",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "john@example.com",
+                  "type": "text"
+                },
+                {
+                  "key": "phone",
+                  "value": "+1234567890",
+                  "type": "text"
+                },
+                {
+                  "key": "dob",
+                  "value": "1995-01-01",
+                  "type": "text"
+                },
+                {
+                  "key": "nationality",
+                  "value": "Bangladeshi",
+                  "type": "text"
+                },
+                {
+                  "key": "address",
+                  "value": "{\"country\":\"Bangladesh\",\"city\":\"Dhaka\",\"street\":\"123 Main Street\",\"zip\":\"1000\"}",
+                  "type": "text"
+                },
+                {
+                  "key": "profileImage",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/users/me/basic-info",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users", "me", "basic-info"]
+            },
+            "description": "Update basic profile information including profile image upload. Profile image is optional."
+          },
+          "response": []
+        },
+        {
+          "name": "Update Academic Background",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"academicBackground\": [\n    {\n      \"level\": \"Bachelor\",\n      \"institution\": \"University of Dhaka\",\n      \"gpa\": \"3.5\",\n      \"year\": 2020\n    },\n    {\n      \"level\": \"Master\",\n      \"institution\": \"University of Technology\",\n      \"gpa\": \"3.8\",\n      \"year\": 2022\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/users/me/academic-background",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users", "me", "academic-background"]
+            },
+            "description": "Update academic background information. Level and institution are required fields."
+          },
+          "response": []
+        },
+        {
+          "name": "Update Work Experience",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"workExperience\": [\n    {\n      \"company\": \"Tech Corp\",\n      \"designation\": \"Software Engineer\",\n      \"years\": 2\n    },\n    {\n      \"company\": \"Startup Inc\",\n      \"designation\": \"Junior Developer\",\n      \"years\": 1\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/users/me/work-experience",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users", "me", "work-experience"]
+            },
+            "description": "Update work experience information."
+          },
+          "response": []
+        },
+        {
+          "name": "Upload Documents",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": []
+                },
+                {
+                  "key": "files",
+                  "type": "file",
+                  "src": []
+                },
+                {
+                  "key": "documentType",
+                  "value": "transcript",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/users/me/documents",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users", "me", "documents"]
+            },
+            "description": "Upload multiple documents. Document types: transcript, certificate, diploma, passport, ielts, toefl, recommendation, other. Max 10 files."
+          },
+          "response": []
+        },
+        {
+          "name": "Upload Single Document",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": []
+                },
+                {
+                  "key": "type",
+                  "value": "transcript",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/users/me/upload",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users", "me", "upload"]
+            },
+            "description": "Upload a single document."
+          },
+          "response": []
+        },
+        {
+          "name": "Get User Applications",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/{{userId}}/applications",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users", "{{userId}}", "applications"]
+            },
+            "description": "Get all applications for a specific user."
+          },
+          "response": []
+        },
+        {
+          "name": "Add to Wishlist",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/{{userId}}/wishlist/{{programId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users", "{{userId}}", "wishlist", "{{programId}}"]
+            },
+            "description": "Add a program to user's wishlist."
+          },
+          "response": []
+        },
+        {
+          "name": "Remove from Wishlist",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{authToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/users/{{userId}}/wishlist/{{programId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users", "{{userId}}", "wishlist", "{{programId}}"]
+            },
+            "description": "Remove a program from user's wishlist."
+          },
+          "response": []
+        }
+      ],
+      "description": "User profile management and document upload endpoints"
+    },
+    {
+      "name": "Admin Management",
+      "item": [
+        {
+          "name": "Get Dashboard Stats",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/dashboard",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "dashboard"]
+            },
+            "description": "Get dashboard statistics including applications by status, students by country, and top programs."
+          },
+          "response": []
+        },
+        {
+          "name": "List All Students",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/students",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "students"]
+            },
+            "description": "Get list of all students (limited to 100)."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Student Details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/student/{{userId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "student", "{{userId}}"]
+            },
+            "description": "Get detailed information about a specific student."
+          },
+          "response": []
+        },
+        {
+          "name": "Verify Student Document",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"studentId\": \"{{userId}}\",\n  \"docIndex\": 0\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/student/{{userId}}/verify-document",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "student", "{{userId}}", "verify-document"]
+            },
+            "description": "Verify a student's uploaded document by document index."
+          },
+          "response": []
+        },
+        {
+          "name": "Create Counselor",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Counselor\",\n  \"email\": \"counselor@example.com\",\n  \"password\": \"counselor123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/admin/create-counselor",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "admin", "create-counselor"]
+            },
+            "description": "Create a new counselor account with manage_applications permission."
+          },
+          "response": []
+        }
+      ],
+      "description": "Admin management endpoints for dashboard, student management, and counselor creation"
+    },
+    {
+      "name": "Institution Management",
+      "item": [
+        {
+          "name": "Get All Institutions (Public)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/institutions",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "institutions"]
+            },
+            "description": "Get all institutions (public endpoint, no authentication required)."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Institution by ID (Public)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/institutions/{{institutionId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "institutions", "{{institutionId}}"]
+            },
+            "description": "Get specific institution details (public endpoint, no authentication required)."
+          },
+          "response": []
+        },
+        {
+          "name": "Search Institutions (Public)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/institutions/search?q=university",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "institutions", "search"],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "university"
+                }
+              ]
+            },
+            "description": "Search institutions by name, location, or program (public endpoint, no authentication required)."
+          },
+          "response": []
+        },
+        {
+          "name": "Create Institution (Admin Only)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "University of Technology",
+                  "type": "text"
+                },
+                {
+                  "key": "location",
+                  "value": "Dhaka, Bangladesh",
+                  "type": "text"
+                },
+                {
+                  "key": "establishedYear",
+                  "value": "1995",
+                  "type": "text"
+                },
+                {
+                  "key": "website",
+                  "value": "https://www.ut.edu",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": []
+                },
+                {
+                  "key": "programs",
+                  "value": "[{\"name\":\"Computer Science\",\"intake\":\"Fall 2024\",\"deadline\":\"2024-06-30\",\"duration\":\"4 years\",\"degree\":\"Bachelor\",\"subjects\":[\"Programming\",\"Data Structures\",\"Algorithms\"]}]",
+                  "type": "text"
+                },
+                {
+                  "key": "requirements",
+                  "value": "[\"High School Diploma\",\"IELTS 6.0\",\"Mathematics Background\"]",
+                  "type": "text"
+                },
+                {
+                  "key": "scholarships",
+                  "value": "[{\"name\":\"Merit Scholarship\",\"amount\":\"50% tuition\"},{\"name\":\"Need-based Scholarship\",\"amount\":\"25% tuition\"}]",
+                  "type": "text"
+                },
+                {
+                  "key": "facilities",
+                  "value": "[\"Library\",\"Computer Labs\",\"Sports Complex\",\"Student Housing\"]",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/institutions",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "institutions"]
+            },
+            "description": "Create a new institution (Admin/Super Admin only). Image upload is optional."
+          },
+          "response": []
+        },
+        {
+          "name": "Update Institution (Admin Only)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "University of Technology - Updated",
+                  "type": "text"
+                },
+                {
+                  "key": "location",
+                  "value": "Dhaka, Bangladesh",
+                  "type": "text"
+                },
+                {
+                  "key": "establishedYear",
+                  "value": "1995",
+                  "type": "text"
+                },
+                {
+                  "key": "website",
+                  "value": "https://www.ut.edu",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": []
+                },
+                {
+                  "key": "programs",
+                  "value": "[{\"name\":\"Computer Science\",\"intake\":\"Fall 2024\",\"deadline\":\"2024-06-30\",\"duration\":\"4 years\",\"degree\":\"Bachelor\",\"subjects\":[\"Programming\",\"Data Structures\",\"Algorithms\",\"Machine Learning\"]}]",
+                  "type": "text"
+                },
+                {
+                  "key": "requirements",
+                  "value": "[\"High School Diploma\",\"IELTS 6.0\",\"Mathematics Background\",\"Programming Experience\"]",
+                  "type": "text"
+                },
+                {
+                  "key": "scholarships",
+                  "value": "[{\"name\":\"Merit Scholarship\",\"amount\":\"60% tuition\"},{\"name\":\"Need-based Scholarship\",\"amount\":\"30% tuition\"}]",
+                  "type": "text"
+                },
+                {
+                  "key": "facilities",
+                  "value": "[\"Library\",\"Computer Labs\",\"Sports Complex\",\"Student Housing\",\"Research Center\"]",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/institutions/{{institutionId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "institutions", "{{institutionId}}"]
+            },
+            "description": "Update an existing institution (Admin/Super Admin only). Image upload is optional."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Institution (Admin Only)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/institutions/{{institutionId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "institutions", "{{institutionId}}"]
+            },
+            "description": "Delete an institution (Admin/Super Admin only)."
+          },
+          "response": []
+        }
+      ],
+      "description": "Institution CRUD operations - public endpoints for viewing, admin endpoints for management"
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auto-set tokens from login responses",
+          "if (pm.response && pm.response.json()) {",
+          "    const responseJson = pm.response.json();",
+          "    if (responseJson.token) {",
+          "        if (pm.request.url.path.includes('admin')) {",
+          "            pm.collectionVariables.set('adminToken', responseJson.token);",
+          "        } else {",
+          "            pm.collectionVariables.set('authToken', responseJson.token);",
+          "        }",
+          "    }",
+          "    if (responseJson.user && responseJson.user._id) {",
+          "        pm.collectionVariables.set('userId', responseJson.user._id);",
+          "    }",
+          "    if (responseJson.admin && responseJson.admin._id) {",
+          "        pm.collectionVariables.set('adminId', responseJson.admin._id);",
+          "    }",
+          "}"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Auto-extract IDs from responses",
+          "if (pm.response && pm.response.json()) {",
+          "    const responseJson = pm.response.json();",
+          "    if (responseJson.data && responseJson.data._id) {",
+          "        pm.collectionVariables.set('institutionId', responseJson.data._id);",
+          "    }",
+          "    if (responseJson._id) {",
+          "        pm.collectionVariables.set('userId', responseJson._id);",
+          "    }",
+          "}"
+        ]
+      }
+    }
+  ]
+}
